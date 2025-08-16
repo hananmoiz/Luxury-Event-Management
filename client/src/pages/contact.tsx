@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 import { Phone, Mail, MapPin, Clock, Calendar, Users, Sparkles } from "lucide-react";
 
 interface ContactFormData {
@@ -56,27 +58,41 @@ export default function Contact() {
   
   const { toast } = useToast();
 
+  const contactMutation = useMutation({
+    mutationFn: async (data: ContactFormData) => {
+      const response = await apiRequest("POST", "/api/contact", data);
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Message Sent!",
+        description: "Thank you for your message! We will get back to you soon.",
+      });
+      setFormData({ name: "", email: "", message: "" });
+    },
+    onError: (error) => {
+      toast({
+        title: "Error",
+        description: "Failed to send message. Please try again.",
+        variant: "destructive",
+      });
+      console.error("Contact form error:", error);
+    },
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Simple form validation
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       toast({
-        title: "Error",
+        title: "Validation Error",
         description: "Please fill in all fields.",
-        variant: "destructive"
+        variant: "destructive",
       });
       return;
     }
 
-    // Show success message (no actual email sending)
-    toast({
-      title: "Thank you for your message!",
-      description: "We appreciate your interest. Please contact us directly at info@eventora.com or call 0321-4196992 for immediate assistance.",
-    });
-    
-    // Clear the form
-    setFormData({ name: "", email: "", message: "" });
+    contactMutation.mutate(formData);
   };
 
   const handleInputChange = (field: keyof ContactFormData, value: string) => {
@@ -211,9 +227,10 @@ export default function Contact() {
 
                   <Button 
                     type="submit" 
-                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3 px-8 rounded-lg transition-colors"
+                    disabled={contactMutation.isPending}
+                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3 px-8 rounded-lg transition-colors disabled:opacity-50"
                   >
-                    Send Message
+                    {contactMutation.isPending ? "Sending..." : "Send Message"}
                   </Button>
                 </form>
                 
