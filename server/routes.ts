@@ -76,21 +76,47 @@ async function sendContactEmail(contactData: { name: string; email: string; mess
 
   const transporter = nodemailer.createTransporter(emailConfig);
 
+  // Send to the specified owner email
+  const ownerEmail = "hananmoiz904@gmail.com";
+
   const mailOptions = {
     from: emailConfig.auth.user,
-    to: process.env.CONTACT_EMAIL || emailConfig.auth.user,
-    subject: `New Contact Form Submission from ${contactData.name}`,
+    to: ownerEmail,
+    subject: `New Contact Form Submission from ${contactData.name} - Eventora`,
     html: `
-      <h2>New Contact Form Submission - Eventora</h2>
-      <p><strong>Name:</strong> ${contactData.name}</p>
-      <p><strong>Email:</strong> ${contactData.email}</p>
-      <p><strong>Message:</strong></p>
-      <p>${contactData.message.replace(/\n/g, '<br>')}</p>
-      <hr>
-      <p><em>This message was sent from the Eventora website contact form.</em></p>
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f9f9f9;">
+        <div style="background-color: #000000; color: #d4af37; padding: 20px; text-align: center; border-radius: 8px 8px 0 0;">
+          <h1 style="margin: 0; font-size: 28px;">✨ Eventora</h1>
+          <p style="margin: 5px 0 0 0; font-size: 16px;">New Contact Form Submission</p>
+        </div>
+        
+        <div style="background-color: white; padding: 30px; border-radius: 0 0 8px 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+          <h2 style="color: #333; margin-top: 0;">Contact Details</h2>
+          
+          <div style="margin: 20px 0;">
+            <p style="margin: 10px 0;"><strong style="color: #d4af37;">Name:</strong> ${contactData.name}</p>
+            <p style="margin: 10px 0;"><strong style="color: #d4af37;">Email:</strong> <a href="mailto:${contactData.email}" style="color: #0066cc;">${contactData.email}</a></p>
+          </div>
+          
+          <div style="margin: 20px 0;">
+            <h3 style="color: #333; margin-bottom: 10px;">Message:</h3>
+            <div style="background-color: #f8f8f8; padding: 15px; border-left: 4px solid #d4af37; border-radius: 4px;">
+              <p style="margin: 0; line-height: 1.6; color: #333;">${contactData.message.replace(/\n/g, '<br>')}</p>
+            </div>
+          </div>
+          
+          <div style="margin: 30px 0 0 0; padding: 20px; background-color: #f8f8f8; border-radius: 4px; text-align: center;">
+            <p style="margin: 0; color: #666; font-size: 14px;">
+              <em>This message was sent from the Eventora website contact form.</em><br>
+              <strong>Reply directly to this email to respond to the client.</strong>
+            </p>
+          </div>
+        </div>
+      </div>
     `,
     replyTo: contactData.email,
   };
 
   await transporter.sendMail(mailOptions);
+  console.log(`Contact form email sent to ${ownerEmail} from ${contactData.name} (${contactData.email})`);
 }
