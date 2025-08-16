@@ -11,6 +11,8 @@ Eventora is a modern, full-stack web application for luxury event management and
 - **Dynamic Routing**: Implemented proper routing using Wouter for seamless navigation
 - **Enhanced Content**: Added comprehensive content including team profiles, service details, portfolio gallery with filtering, and detailed contact information
 - **Interactive Gallery**: Portfolio section with category filtering and modal view for detailed project information
+- **Frontend-Only Architecture**: Removed backend components and simplified to frontend-only application for easier deployment
+- **Contact Form**: Simplified contact form shows success message with direct contact information instead of email integration
 
 ## User Preferences
 
@@ -27,19 +29,11 @@ Preferred communication style: Simple, everyday language.
 - **Form Handling**: React Hook Form with Zod validation for type-safe form processing
 - **Build Tool**: Vite for fast development and optimized production builds
 
-### Backend Architecture
-- **Runtime**: Node.js with Express.js framework
-- **Language**: TypeScript for full-stack type safety
-- **API Design**: RESTful endpoints with structured error handling and logging middleware
-- **Email Integration**: Nodemailer for contact form notifications
-- **Data Storage**: In-memory storage implementation with interface design for easy database migration
-- **Session Management**: Express sessions with PostgreSQL session store (connect-pg-simple)
-
-### Database Schema
-- **Users Table**: Basic user management with username/password authentication
-- **Contact Messages Table**: Stores client inquiries with name, email, message, and timestamp
-- **ORM**: Drizzle ORM for type-safe database operations and schema management
-- **Migration System**: Drizzle Kit for database schema migrations and version control
+### Backend Architecture (Simplified)
+- **Runtime**: Node.js with Express.js for static file serving only
+- **Language**: TypeScript for type safety
+- **Purpose**: Minimal server setup for Vite development and static file serving
+- **API**: No API endpoints - frontend-only application
 
 ### Design System
 - **Theme**: Dark mode with luxury gold accents and sophisticated typography

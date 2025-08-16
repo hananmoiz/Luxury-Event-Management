@@ -19,7 +19,7 @@ export function ContactSection() {
     email: "",
     message: "",
   });
-  
+
   const { toast } = useToast();
 
   const contactMutation = useMutation({
@@ -30,7 +30,8 @@ export function ContactSection() {
     onSuccess: () => {
       toast({
         title: "Message Sent!",
-        description: "Thank you for your message! We will get back to you soon.",
+        description:
+          "Thank you for your message! We will get back to you soon.",
       });
       setFormData({ name: "", email: "", message: "" });
     },
@@ -46,8 +47,12 @@ export function ContactSection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+
+    if (
+      !formData.name.trim() ||
+      !formData.email.trim() ||
+      !formData.message.trim()
+    ) {
       toast({
         title: "Validation Error",
         description: "Please fill in all fields.",
@@ -60,7 +65,7 @@ export function ContactSection() {
   };
 
   const handleInputChange = (field: keyof ContactFormData, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
   return (
@@ -71,19 +76,20 @@ export function ContactSection() {
             Let's Plan Your Event
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Ready to create an unforgettable experience? Get in touch with us today.
+            Ready to create an unforgettable experience? Get in touch with us
+            today.
           </p>
         </div>
-        
+
         <div className="max-w-4xl mx-auto">
           <div className="contact-form">
             <div className="text-center mb-8">
               <div className="flex items-center justify-center gap-2 text-lg">
                 <Phone className="h-5 w-5 text-primary" />
-                <span className="text-primary font-semibold">📞 0321-4196992</span>
+                <span className="text-primary font-semibold">0321-1234567</span>
               </div>
             </div>
-            
+
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <Input
@@ -103,7 +109,7 @@ export function ContactSection() {
                   required
                 />
               </div>
-              
+
               <Textarea
                 placeholder="Tell us about your event vision..."
                 value={formData.message}
@@ -111,7 +117,7 @@ export function ContactSection() {
                 className="bg-input border-2 border-border text-foreground placeholder:text-muted-foreground focus:border-primary focus:shadow-gold min-h-32 resize-none"
                 required
               />
-              
+
               <div className="text-center">
                 <Button
                   type="submit"

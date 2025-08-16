@@ -5,8 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { useMutation } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
 import { Phone, Mail, MapPin, Clock, Calendar, Users, Sparkles } from "lucide-react";
 
 interface ContactFormData {
@@ -58,41 +56,27 @@ export default function Contact() {
   
   const { toast } = useToast();
 
-  const contactMutation = useMutation({
-    mutationFn: async (data: ContactFormData) => {
-      const response = await apiRequest("POST", "/api/contact", data);
-      return response.json();
-    },
-    onSuccess: () => {
-      toast({
-        title: "Message Sent!",
-        description: "Thank you for your message! We will get back to you soon.",
-      });
-      setFormData({ name: "", email: "", message: "" });
-    },
-    onError: (error) => {
-      toast({
-        title: "Error",
-        description: "Failed to send message. Please try again.",
-        variant: "destructive",
-      });
-      console.error("Contact form error:", error);
-    },
-  });
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
+    // Simple form validation
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       toast({
-        title: "Validation Error",
+        title: "Error",
         description: "Please fill in all fields.",
-        variant: "destructive",
+        variant: "destructive"
       });
       return;
     }
 
-    contactMutation.mutate(formData);
+    // Show success message (no actual email sending)
+    toast({
+      title: "Thank you for your message!",
+      description: "We appreciate your interest. Please contact us directly at info@eventora.com or call 0321-4196992 for immediate assistance.",
+    });
+    
+    // Clear the form
+    setFormData({ name: "", email: "", message: "" });
   };
 
   const handleInputChange = (field: keyof ContactFormData, value: string) => {
@@ -129,10 +113,36 @@ export default function Contact() {
                 <h3 className="heading-font text-xl font-semibold mb-3">{info.title}</h3>
                 <div className="space-y-1 mb-2">
                   {info.details.map((detail, idx) => (
-                    <p key={idx} className="text-foreground font-medium">{detail}</p>
+                    <p key={idx} className="text-sm text-muted-foreground">{detail}</p>
                   ))}
                 </div>
-                <p className="text-muted-foreground text-sm">{info.description}</p>
+                <p className="text-xs text-muted-foreground">{info.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Event Types Section */}
+      <section className="py-24 bg-secondary">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="heading-font text-3xl md:text-5xl font-bold mb-6">
+              Events We Specialize In
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              From intimate gatherings to grand celebrations, we bring expertise and elegance to every event type.
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {eventTypes.map((event, index) => (
+              <div key={index} className="text-center p-8 bg-background rounded-2xl hover:shadow-2xl transition-all duration-300 group">
+                <div className="inline-flex items-center justify-center w-20 h-20 bg-primary/10 rounded-full mb-6 group-hover:bg-primary/20 transition-colors">
+                  <event.icon className="h-10 w-10 text-primary" />
+                </div>
+                <h3 className="heading-font text-xl font-semibold mb-3">{event.title}</h3>
+                <p className="text-muted-foreground">{event.description}</p>
               </div>
             ))}
           </div>
@@ -140,125 +150,141 @@ export default function Contact() {
       </section>
 
       {/* Contact Form Section */}
-      <section id="contact" className="py-24 bg-secondary">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
-            {/* Form */}
-            <div>
-              <h2 className="heading-font text-4xl font-bold mb-6">
-                Let's Plan Your Event
-              </h2>
-              <p className="text-xl text-muted-foreground mb-8">
-                Share your event vision with us and we'll create a customized proposal that brings your dreams to life.
-              </p>
-              
-              <div className="contact-form">
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <Input
-                      type="text"
-                      placeholder="Your Name"
-                      value={formData.name}
-                      onChange={(e) => handleInputChange("name", e.target.value)}
-                      className="bg-input border-2 border-border text-foreground placeholder:text-muted-foreground focus:border-primary focus:shadow-gold h-12"
-                      required
-                    />
-                    <Input
-                      type="email"
-                      placeholder="Your Email"
-                      value={formData.email}
-                      onChange={(e) => handleInputChange("email", e.target.value)}
-                      className="bg-input border-2 border-border text-foreground placeholder:text-muted-foreground focus:border-primary focus:shadow-gold h-12"
-                      required
-                    />
-                  </div>
-                  
-                  <Textarea
-                    placeholder="Tell us about your event vision, date, expected guests, and any specific requirements..."
-                    value={formData.message}
-                    onChange={(e) => handleInputChange("message", e.target.value)}
-                    className="bg-input border-2 border-border text-foreground placeholder:text-muted-foreground focus:border-primary focus:shadow-gold min-h-32 resize-none"
-                    required
-                  />
-                  
-                  <Button
-                    type="submit"
-                    className="btn-gold-filled w-full"
-                    disabled={contactMutation.isPending}
-                  >
-                    {contactMutation.isPending ? "Sending..." : "Send Message"}
-                  </Button>
-                </form>
-              </div>
-            </div>
-
-            {/* Event Types */}
-            <div>
-              <h3 className="heading-font text-3xl font-bold mb-6">
-                What We Specialize In
-              </h3>
-              <div className="space-y-6">
-                {eventTypes.map((type, index) => (
-                  <div key={index} className="flex items-start space-x-4 p-6 bg-background rounded-xl hover:bg-accent transition-colors duration-300">
-                    <div className="flex-shrink-0">
-                      <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                        <type.icon className="h-6 w-6 text-primary" />
-                      </div>
-                    </div>
-                    <div>
-                      <h4 className="heading-font text-xl font-semibold mb-2">{type.title}</h4>
-                      <p className="text-muted-foreground">{type.description}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
       <section className="py-24">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="heading-font text-4xl font-bold mb-4">Frequently Asked Questions</h2>
-            <p className="text-xl text-muted-foreground">Quick answers to common questions</p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <div>
-              <h4 className="heading-font text-xl font-semibold mb-3">How far in advance should I book?</h4>
-              <p className="text-muted-foreground mb-6">We recommend booking 3-6 months in advance for optimal venue and vendor availability, though we can accommodate shorter timelines.</p>
-              
-              <h4 className="heading-font text-xl font-semibold mb-3">Do you handle all vendor coordination?</h4>
-              <p className="text-muted-foreground">Yes, we manage all vendor relationships, contracts, and coordination so you can focus on enjoying your event.</p>
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="heading-font text-3xl md:text-5xl font-bold mb-6">
+                Let's Start Planning
+              </h2>
+              <p className="text-lg text-muted-foreground">
+                Share your vision with us and we'll create something extraordinary together.
+              </p>
             </div>
-            <div>
-              <h4 className="heading-font text-xl font-semibold mb-3">What's included in your planning services?</h4>
-              <p className="text-muted-foreground mb-6">Our comprehensive packages include venue selection, vendor coordination, design, timeline management, and on-site coordination.</p>
-              
-              <h4 className="heading-font text-xl font-semibold mb-3">Can you work within my budget?</h4>
-              <p className="text-muted-foreground">Absolutely! We create beautiful events at various budget levels and provide transparent pricing throughout the process.</p>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Call to Action */}
-      <section className="py-24 bg-secondary">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-3xl mx-auto">
-            <h2 className="heading-font text-4xl font-bold mb-6">Ready to Get Started?</h2>
-            <p className="text-xl text-muted-foreground mb-8">
-              Contact us today for a free consultation and let's start planning your extraordinary event.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button className="btn-gold-filled text-lg px-8 py-4">
-                Schedule Consultation
-              </Button>
-              <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-black text-lg px-8 py-4">
-                View Our Portfolio
-              </Button>
+            <div className="grid lg:grid-cols-2 gap-16 items-start">
+              {/* Contact Form */}
+              <div className="bg-secondary p-8 rounded-2xl">
+                <h3 className="heading-font text-2xl font-semibold mb-6">Send us a Message</h3>
+                
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div>
+                    <label htmlFor="name" className="block text-sm font-medium mb-2">
+                      Full Name
+                    </label>
+                    <Input
+                      id="name"
+                      type="text"
+                      placeholder="Your full name"
+                      value={formData.name}
+                      onChange={(e) => handleInputChange("name", e.target.value)}
+                      className="bg-background border-accent focus:border-primary transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="email" className="block text-sm font-medium mb-2">
+                      Email Address
+                    </label>
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="your.email@example.com"
+                      value={formData.email}
+                      onChange={(e) => handleInputChange("email", e.target.value)}
+                      className="bg-background border-accent focus:border-primary transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="message" className="block text-sm font-medium mb-2">
+                      Tell us about your event
+                    </label>
+                    <Textarea
+                      id="message"
+                      placeholder="Describe your event vision, date, guest count, and any special requirements..."
+                      value={formData.message}
+                      onChange={(e) => handleInputChange("message", e.target.value)}
+                      className="bg-background border-accent focus:border-primary transition-colors min-h-[120px]"
+                    />
+                  </div>
+
+                  <Button 
+                    type="submit" 
+                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3 px-8 rounded-lg transition-colors"
+                  >
+                    Send Message
+                  </Button>
+                </form>
+                
+                <div className="mt-6 p-4 bg-background rounded-lg">
+                  <p className="text-sm text-muted-foreground">
+                    <strong>Note:</strong> For immediate assistance, please call us at <span className="text-primary font-semibold">0321-4196992</span> or email <span className="text-primary font-semibold">info@eventora.com</span>
+                  </p>
+                </div>
+              </div>
+
+              {/* Why Choose Us */}
+              <div className="space-y-8">
+                <div>
+                  <h3 className="heading-font text-2xl font-semibold mb-6">Why Choose Eventora?</h3>
+                  
+                  <div className="space-y-6">
+                    <div className="flex items-start space-x-4">
+                      <div className="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
+                        <Sparkles className="h-4 w-4 text-primary" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-2">Luxury Experience</h4>
+                        <p className="text-muted-foreground text-sm">
+                          We specialize in high-end events with attention to every detail, ensuring a sophisticated and memorable experience.
+                        </p>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-start space-x-4">
+                      <div className="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
+                        <Users className="h-4 w-4 text-primary" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-2">Expert Team</h4>
+                        <p className="text-muted-foreground text-sm">
+                          Our experienced professionals have coordinated hundreds of successful events, from intimate gatherings to grand celebrations.
+                        </p>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-start space-x-4">
+                      <div className="flex-shrink-0 w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
+                        <Calendar className="h-4 w-4 text-primary" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold mb-2">Full-Service Planning</h4>
+                        <p className="text-muted-foreground text-sm">
+                          From concept to cleanup, we handle every aspect of your event so you can focus on enjoying the moment.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-br from-primary/5 to-primary/10 p-6 rounded-2xl">
+                  <h4 className="heading-font text-lg font-semibold mb-3">Ready to Get Started?</h4>
+                  <p className="text-muted-foreground text-sm mb-4">
+                    Let's schedule a consultation to discuss your event vision and how we can bring it to life.
+                  </p>
+                  <div className="flex items-center space-x-4 text-sm">
+                    <div className="flex items-center space-x-2">
+                      <Phone className="h-4 w-4 text-primary" />
+                      <span className="font-medium">0321-4196992</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Mail className="h-4 w-4 text-primary" />
+                      <span className="font-medium">info@eventora.com</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
