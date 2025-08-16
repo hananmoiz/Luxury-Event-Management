@@ -5,8 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { useMutation } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
+import emailjs from '@emailjs/browser';
 import { Phone, Mail, MapPin, Clock, Calendar, Users, Sparkles } from "lucide-react";
 
 interface ContactFormData {
@@ -56,31 +55,10 @@ export default function Contact() {
     message: "",
   });
   
+  const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
-  const contactMutation = useMutation({
-    mutationFn: async (data: ContactFormData) => {
-      const response = await apiRequest("POST", "/api/contact", data);
-      return response.json();
-    },
-    onSuccess: () => {
-      toast({
-        title: "Message Sent!",
-        description: "Thank you for your message! We will get back to you soon.",
-      });
-      setFormData({ name: "", email: "", message: "" });
-    },
-    onError: (error) => {
-      toast({
-        title: "Error",
-        description: "Failed to send message. Please try again.",
-        variant: "destructive",
-      });
-      console.error("Contact form error:", error);
-    },
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
@@ -92,7 +70,47 @@ export default function Contact() {
       return;
     }
 
-    contactMutation.mutate(formData);
+    setIsLoading(true);
+
+    try {
+      // EmailJS configuration (you can set these as environment variables)
+      const serviceId = 'service_eventora'; // You'll need to create this in EmailJS
+      const templateId = 'template_eventora'; // You'll need to create this template
+      const publicKey = 'YOUR_EMAILJS_PUBLIC_KEY'; // You'll need to get this from EmailJS
+      
+      // Template parameters for EmailJS
+      const templateParams = {
+        from_name: formData.name,
+        from_email: formData.email,
+        message: formData.message,
+        to_email: 'hananmoiz904@gmail.com',
+        reply_to: formData.email,
+        company_name: 'Eventora',
+      };
+
+      // Send email using EmailJS
+      await emailjs.send(serviceId, templateId, templateParams, publicKey);
+      
+      toast({
+        title: "Message Sent Successfully!",
+        description: "Thank you for your message! We will get back to you soon.",
+      });
+      
+      // Clear the form
+      setFormData({ name: "", email: "", message: "" });
+      
+    } catch (error) {
+      console.error('EmailJS Error:', error);
+      
+      // Show fallback message with direct contact info
+      toast({
+        title: "Email Service Unavailable",
+        description: "Please contact us directly at hananmoiz904@gmail.com or call 0321-4196992 for immediate assistance.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleInputChange = (field: keyof ContactFormData, value: string) => {
@@ -227,16 +245,16 @@ export default function Contact() {
 
                   <Button 
                     type="submit" 
-                    disabled={contactMutation.isPending}
+                    disabled={isLoading}
                     className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3 px-8 rounded-lg transition-colors disabled:opacity-50"
                   >
-                    {contactMutation.isPending ? "Sending..." : "Send Message"}
+                    {isLoading ? "Sending..." : "Send Message"}
                   </Button>
                 </form>
                 
                 <div className="mt-6 p-4 bg-background rounded-lg">
                   <p className="text-sm text-muted-foreground">
-                    <strong>Note:</strong> For immediate assistance, please call us at <span className="text-primary font-semibold">0321-4196992</span> or email <span className="text-primary font-semibold">info@eventora.com</span>
+                    <strong>Note:</strong> This form sends emails directly from your browser. For immediate assistance, please call us at <span className="text-primary font-semibold">0321-4196992</span> or email <span className="text-primary font-semibold">hananmoiz904@gmail.com</span>
                   </p>
                 </div>
               </div>
