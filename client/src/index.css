@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(0, 0%, 97%);
+  --card: hsl(0, 0%, 10%);
+  --card-foreground: hsl(0, 0%, 97%);
+  --popover: hsl(0, 0%, 0%);
+  --popover-foreground: hsl(0, 0%, 97%);
+  --primary: hsl(43, 74%, 55%);
+  --primary-foreground: hsl(0, 0%, 0%);
+  --secondary: hsl(0, 0%, 10%);
+  --secondary-foreground: hsl(0, 0%, 97%);
+  --muted: hsl(0, 0%, 10%);
+  --muted-foreground: hsl(0, 0%, 60%);
+  --accent: hsl(0, 0%, 16%);
+  --accent-foreground: hsl(43, 74%, 55%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 97%);
+  --border: hsl(43, 74%, 55%, 0.2);
+  --input: hsl(0, 0%, 0%);
+  --ring: hsl(43, 74%, 55%);
+  --chart-1: hsl(43, 74%, 55%);
+  --chart-2: hsl(159, 100%, 36%);
+  --chart-3: hsl(42, 93%, 56%);
+  --chart-4: hsl(147, 79%, 42%);
+  --chart-5: hsl(341, 75%, 51%);
+  --sidebar: hsl(0, 0%, 10%);
+  --sidebar-foreground: hsl(0, 0%, 97%);
+  --sidebar-primary: hsl(43, 74%, 55%);
+  --sidebar-primary-foreground: hsl(0, 0%, 0%);
+  --sidebar-accent: hsl(0, 0%, 16%);
+  --sidebar-accent-foreground: hsl(43, 74%, 55%);
+  --sidebar-border: hsl(43, 74%, 55%, 0.2);
+  --sidebar-ring: hsl(43, 74%, 55%);
+  --font-sans: 'Poppins', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-mono: 'Fira Code', monospace;
+  --radius: 0.5rem;
+  --gold: hsl(43, 74%, 55%);
+  --dark-gray: hsl(0, 0%, 10%);
+  --gold-glow: 0 0 20px hsl(43, 74%, 55%, 0.5);
+}
+
+.dark {
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(0, 0%, 97%);
+  --card: hsl(0, 0%, 10%);
+  --card-foreground: hsl(0, 0%, 97%);
+  --popover: hsl(0, 0%, 0%);
+  --popover-foreground: hsl(0, 0%, 97%);
+  --primary: hsl(43, 74%, 55%);
+  --primary-foreground: hsl(0, 0%, 0%);
+  --secondary: hsl(0, 0%, 10%);
+  --secondary-foreground: hsl(0, 0%, 97%);
+  --muted: hsl(0, 0%, 10%);
+  --muted-foreground: hsl(0, 0%, 60%);
+  --accent: hsl(0, 0%, 16%);
+  --accent-foreground: hsl(43, 74%, 55%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 97%);
+  --border: hsl(43, 74%, 55%, 0.2);
+  --input: hsl(0, 0%, 0%);
+  --ring: hsl(43, 74%, 55%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .heading-font {
+    font-family: var(--font-serif);
+    @apply text-primary;
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, #d4af37, #f4e06d, #d4af37);
+    background-size: 200% 200%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .service-card {
+    @apply bg-gradient-to-br from-secondary to-accent border border-border rounded-2xl p-8 text-center transition-all duration-300 h-full;
+  }
+
+  .service-card:hover {
+    @apply transform -translate-y-2 border-primary shadow-xl;
+    box-shadow: 0 20px 40px rgba(212, 175, 55, 0.1);
+  }
+
+  .service-icon {
+    @apply text-5xl text-primary mb-6 transition-all duration-300;
+  }
+
+  .service-card:hover .service-icon {
+    text-shadow: var(--gold-glow);
+    @apply transform scale-110;
+  }
+
+  .portfolio-item {
+    @apply relative overflow-hidden rounded-2xl;
+  }
+
+  .portfolio-item img {
+    @apply w-full h-80 object-cover transition-transform duration-500;
+  }
+
+  .portfolio-item:hover img {
+    @apply transform scale-110;
+  }
+
+  .portfolio-overlay {
+    @apply absolute inset-0 bg-gradient-to-br from-black/80 to-primary opacity-0 transition-opacity duration-300 flex items-center justify-center;
+    background: linear-gradient(to bottom right, rgba(0, 0, 0, 0.8), rgba(212, 175, 55, 0.2));
+  }
+
+  .portfolio-item:hover .portfolio-overlay {
+    @apply opacity-100;
+  }
+
+  .contact-form {
+    @apply bg-gradient-to-br from-secondary to-accent rounded-2xl p-10;
+  }
+
+  .nav-link-custom {
+    @apply relative transition-all duration-300;
+  }
+
+  .nav-link-custom::after {
+    content: '';
+    @apply absolute w-0 h-0.5 bottom-0 left-1/2 bg-primary transition-all duration-300 transform -translate-x-1/2;
+    box-shadow: var(--gold-glow);
+  }
+
+  .nav-link-custom:hover {
+    @apply text-primary;
+  }
+
+  .nav-link-custom:hover::after {
+    @apply w-full;
+  }
+
+  .btn-gold {
+    @apply bg-transparent border-2 border-primary text-primary px-8 py-3 font-semibold tracking-wider transition-all duration-300 uppercase hover:bg-primary hover:text-black hover:transform hover:-translate-y-1;
+    box-shadow: 0 0 0 transparent;
+  }
+
+  .btn-gold:hover {
+    box-shadow: var(--gold-glow);
+  }
+
+  .btn-gold-filled {
+    @apply bg-black border-2 border-primary text-primary px-10 py-4 font-semibold tracking-wider transition-all duration-300 uppercase hover:bg-primary hover:text-black hover:transform hover:-translate-y-1;
+  }
+
+  .btn-gold-filled:hover {
+    box-shadow: var(--gold-glow);
+  }
+
+  .about-image {
+    @apply rounded-2xl overflow-hidden;
+  }
+
+  .about-image img {
+    @apply w-full h-96 object-cover transition-transform duration-500;
+  }
+
+  .about-image:hover img {
+    @apply transform scale-105;
+  }
+
+  .social-icon {
+    @apply inline-block w-10 h-10 bg-secondary text-primary text-center leading-10 rounded-full mr-3 transition-all duration-300 hover:bg-primary hover:text-black hover:transform hover:-translate-y-1;
+  }
+}
