@@ -21,10 +21,10 @@ export function HeroSection() {
     >
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
-          <h1 className="heading-font text-4xl md:text-6xl lg:text-7xl font-bold mb-6 text-shadow-lg text-foreground">
+          <h1 className="heading-font text-4xl md:text-6xl lg:text-7xl font-bold mb-6 text-shadow-lg">
             Experience Luxury
           </h1>
-          <p className="text-xl md:text-2xl mb-8 text-shadow-md opacity-90 text-foreground">
+          <p className="text-xl md:text-2xl mb-8 text-shadow-md opacity-90">
             Unforgettable Events, Seamless Booking
           </p>
           <Button

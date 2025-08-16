@@ -80,35 +80,11 @@
   html {
     scroll-behavior: smooth;
   }
-
-  /* Ensure consistent font family and color for all text elements */
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-serif);
-    @apply text-foreground;
-  }
-
-  p, span, div, a, button, input, textarea, label {
-    font-family: var(--font-sans);
-    @apply text-foreground;
-  }
-
-  /* Override any specific text color classes to maintain consistency */
-  .text-primary {
-    color: var(--primary) !important;
-  }
-
-  .text-foreground {
-    color: var(--foreground) !important;
-  }
-
-  .text-muted-foreground {
-    color: var(--muted-foreground) !important;
-  }
 }
 
 @layer components {
   .heading-font {
-    font-family: var(--font-serif) !important;
+    font-family: var(--font-serif);
     @apply text-primary;
   }
 
