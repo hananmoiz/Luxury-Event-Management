@@ -1,19 +1,13 @@
 import { Gem, Facebook, Instagram, Linkedin } from "lucide-react";
+import { Link } from "wouter";
 
 export function Footer() {
-  const handleNavClick = (href: string) => {
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   const quickLinks = [
-    { href: "#home", label: "Home" },
-    { href: "#about", label: "About" },
-    { href: "#services", label: "Services" },
-    { href: "#portfolio", label: "Gallery" },
-    { href: "#contact", label: "Contact" },
+    { href: "/", label: "Home" },
+    { href: "/about", label: "About" },
+    { href: "/services", label: "Services" },
+    { href: "/gallery", label: "Gallery" },
+    { href: "/contact", label: "Contact" },
   ];
 
   return (
@@ -40,12 +34,11 @@ export function Footer() {
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.href}>
-                  <button
-                    onClick={() => handleNavClick(link.href)}
-                    className="text-muted-foreground hover:text-primary transition-colors duration-300"
-                  >
-                    {link.label}
-                  </button>
+                  <Link href={link.href}>
+                    <span className="text-muted-foreground hover:text-primary transition-colors duration-300 cursor-pointer">
+                      {link.label}
+                    </span>
+                  </Link>
                 </li>
               ))}
             </ul>

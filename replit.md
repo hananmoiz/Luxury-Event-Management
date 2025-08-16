@@ -2,7 +2,15 @@
 
 ## Overview
 
-Eventora is a modern, full-stack web application for luxury event management and booking. The platform features a sophisticated dark-themed interface with gold accents, showcasing services for corporate galas, luxury weddings, charity fundraisers, and other high-end events. The application includes a contact form system for lead generation and client inquiries.
+Eventora is a modern, full-stack web application for luxury event management and booking. The platform features a sophisticated dark-themed interface with gold accents, showcasing services for corporate galas, luxury weddings, charity fundraisers, and other high-end events. The application includes a comprehensive multi-page structure with dedicated pages for Home, About, Services, Gallery, and Contact, along with a contact form system for lead generation and client inquiries.
+
+## Recent Changes (January 2025)
+
+- **Multi-Page Structure**: Converted from single-page application to dynamic multi-page website
+- **Individual Pages**: Created dedicated pages for About, Services, Gallery, and Contact with unique content
+- **Dynamic Routing**: Implemented proper routing using Wouter for seamless navigation
+- **Enhanced Content**: Added comprehensive content including team profiles, service details, portfolio gallery with filtering, and detailed contact information
+- **Interactive Gallery**: Portfolio section with category filtering and modal view for detailed project information
 
 ## User Preferences
 
