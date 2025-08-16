@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertContactMessageSchema } from "@shared/schema";
 import { z } from "zod";
-import nodemailer from "nodemailer";
+import * as nodemailer from "nodemailer";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Contact form submission endpoint
@@ -74,7 +74,7 @@ async function sendContactEmail(contactData: { name: string; email: string; mess
     return;
   }
 
-  const transporter = nodemailer.createTransporter(emailConfig);
+  const transporter = nodemailer.createTransport(emailConfig);
 
   // Send to the specified owner email
   const ownerEmail = "hananmoiz904@gmail.com";
