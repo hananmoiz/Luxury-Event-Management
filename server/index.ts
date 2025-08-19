@@ -24,11 +24,8 @@ app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
 
   // Serve the static frontend application
   const port = parseInt(process.env.PORT || '5000', 10);
-  server.listen({
-    port,
-    host: "0.0.0.0",
-    reusePort: true,
-  }, () => {
-    log(`serving on port ${port}`);
+  server.listen(port, "127.0.0.1", () => {
+    log(`serving on http://127.0.0.1:${port}`);
   });
+
 })();
