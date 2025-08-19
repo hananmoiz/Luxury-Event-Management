@@ -17,6 +17,7 @@ Eventora is a modern, frontend-only web application for luxury event management 
 - **Reviews System**: Added comprehensive client reviews section with star ratings and user testimonials
 - **Reviews Page**: Dedicated reviews page where users can submit reviews and view all client feedback
 - **Local Storage**: Reviews data stored in browser localStorage for persistence across sessions
+- **Documentation**: Created comprehensive README.md file for GitHub repository with setup instructions and project overview
 
 ## User Preferences
 
